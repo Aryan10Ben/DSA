@@ -17,6 +17,6 @@ After approval, submit an original solution through each platform, wait for the 
 
 GitHub contribution eligibility requires commits authored with an account-associated email in the standalone repository on the default branch (or eligible gh-pages branch). GitHub can take up to 24 hours to display eligible contributions. Bot-generated dashboard commits are separate housekeeping, not user DSA work. See [GitHub contribution troubleshooting](https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/troubleshooting-missing-contributions).
 
-## Dashboard activation (separate approval)
+## Dashboard automation
 
-Run python scripts/dashboard.py locally and python scripts/dashboard.py --check to verify freshness. The optional workflow lives outside .github/workflows so it is inactive. After review, copy workflows-review/dashboard.yml to .github/workflows/dashboard.yml. It reacts to archive code/metadata changes on main or manual dispatch; runs local unit tests, regenerates the index, and commits only if output changed. No scheduled jobs, external API, personal token, or solution execution. Concurrent pushes may cause a non-fast-forward failure; rerun manually rather than force push.
+Run python scripts/dashboard.py locally and python scripts/dashboard.py --check to verify freshness. The owner has requested activation. The workflow is installed at .github/workflows/dashboard.yml; confirm execution in the Actions tab. It reacts to archive code/metadata changes on main or manual dispatch; runs local unit tests, regenerates the index, and commits only if output changed. No scheduled jobs, external API, personal token, or solution execution. Concurrent pushes may cause a non-fast-forward failure; rerun manually rather than force push.

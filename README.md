@@ -8,6 +8,14 @@ A personal archive of coding practice, solutions and revision notes.
 
 GeeksforGeeks profile: pending owner verification.
 
+## LeetCode practice
+
+| Solved | Easy | Medium | Hard |
+|---:|---:|---:|---:|
+| **371** | 213 | 146 | 12 |
+
+Profile snapshot inspected 6 December 2026 (browser tab last opened 2 December). [Recent accepted submissions and source](docs/LEETCODE_ACTIVITY.md). These platform statistics are separate from archived solutions.
+
 <!-- DASHBOARD:START -->
 ## Archive dashboard
 

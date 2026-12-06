@@ -18,7 +18,7 @@ Verified reference README and commit messages identify LeetHub. Examples: 0001-t
 - [ ] Verify GFG username.
 - [ ] Test both platforms with actual accepted submissions in a controlled repo.
 - [ ] Approve historical import and publication rules; verify content and metadata.
-- [ ] Approve dashboard workflow activation after test.
-- [ ] Approve existing profile README change and pin the repo manually if desired.
+- [x] Owner requested dashboard workflow activation; verify its run in Actions.
+- [x] Owner requested profile integration; verify link and pin manually if desired.
 
 Profile integration draft: add a text link to https://github.com/Aryan10Ben/DSA in the competitive programming section; add GFG only after verification. Preserve all existing SVGs, links and layout. No profile change has been made.

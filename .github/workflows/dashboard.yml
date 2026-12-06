@@ -1,0 +1,53 @@
+name: Refresh archive dashboard
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dashboard.yml'
+      - '**/*.py'
+      - '**/*.cpp'
+      - '**/*.cc'
+      - '**/*.cxx'
+      - '**/*.c'
+      - '**/*.sql'
+      - '**/*.java'
+      - '**/*.js'
+      - '**/*.ts'
+      - '**/*.go'
+      - '**/*.rs'
+      - '**/*.kt'
+      - '**/*.cs'
+      - '**/*.rb'
+      - '**/*.swift'
+      - '**/*.php'
+      - '**/*.scala'
+      - '**/*.sh'
+      - '**/metadata.json'
+      - '**/README.md'
+permissions:
+  contents: write
+concurrency:
+  group: archive-dashboard-main
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Test dashboard
+        run: python3 -m unittest discover -s tests -v
+      - name: Refresh index
+        run: python3 scripts/dashboard.py && python3 scripts/dashboard.py --check
+      - name: Commit changed dashboard files only
+        run: |
+          git add README.md docs/INDEX.md
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: refresh archive dashboard'
+          git push origin HEAD:main
